@@ -1,4 +1,4 @@
-# FeverKit catalog — 55 verified GitHub repositories
+# FeverKit catalog — 95 verified GitHub repositories
 
 Source tags: `ddd-repos` = Daily Dev Drops `/repos`; `ddd-plugins` = `/plugins`; `independent` = relevant candidate *not* confirmed in Daily Dev Drops route; `curated` = independently chosen for FeverKit.
 
@@ -95,3 +95,50 @@ The source inventory is preserved in [Daily Dev Drops inventory](DAILY_DEV_DROPS
 | Tool | Purpose | Profiles | Provenance | Repository |
 |---|---|---|---|---|
 | **OpenGame** | Local agent-assisted HTML5/Three.js game studio, design skills, optional stdio MCP, simulation and playtesting; preserve existing engines. | game, ai-agents | `curated` | [GitHub](https://github.com/nexu-io/opengame) |
+
+## Faster, cheaper, more reliable coding additions (links checked 2026-12-11)
+
+Token savers, prompt improvers, context packers, model routers, structured-output and fast-feedback tools. Several overlap (pick one coding agent, one skill pack, one router). Entries marked "check license" report no standard SPDX license on GitHub.
+
+| Tool | Purpose | Profiles | Provenance | Repository |
+|---|---|---|---|---|
+| **PromptUp** | Rewrite vague prompts into clearer, structured instructions before the agent runs; small project, review it. | core | `curated` | [GitHub](https://github.com/zeglin/promptup) |
+| **Caveman (incl. CaveCrew)** | Terse-output skills plus CaveCrew compressed subagents to cut tokens and stretch context. | core, ai-agents | `curated` | [GitHub](https://github.com/JuliusBrussee/caveman) |
+| **Chisle** | Cut agent token spend via terse prose, YAGNI-first code and smaller tool output. | core | `curated` | [GitHub](https://github.com/JayPokale/Chisle) |
+| **ccusage** | Report Claude Code and agent token usage and cost from local logs. | core, ai-agents | `curated` | [GitHub](https://github.com/ccusage/ccusage) |
+| **Claude Code Router** | Route coding-agent requests to cheaper or task-specific models; review provider terms. | ai-agents, core | `curated` | [GitHub](https://github.com/musistudio/claude-code-router) |
+| **LiteLLM** | OpenAI-compatible gateway for 100+ providers with budgets, fallbacks and cost tracking; check license. | ai-agents, devops, saas | `curated` | [GitHub](https://github.com/BerriAI/litellm) |
+| **Serena** | Symbol-level code retrieval and editing over MCP so agents read less and edit precisely; check license. | core, ai-agents | `curated` | [GitHub](https://github.com/oraios/serena) |
+| **code2prompt** | Pack a filtered codebase into one prompt with tree and token count. | core | `curated` | [GitHub](https://github.com/mufeedvh/code2prompt) |
+| **Gitingest** | Turn a Git repository into a prompt-friendly text digest. | core, ai-agents | `curated` | [GitHub](https://github.com/coderamp-labs/gitingest) |
+| **Task Master** | Break a PRD into dependency-ordered tasks agents can execute one at a time; check license. | core, fullstack | `curated` | [GitHub](https://github.com/eyaltoledano/claude-task-master) |
+| **BMAD Method** | Agile role-based planning-to-delivery workflow for AI-driven development; check license. | core, saas | `curated` | [GitHub](https://github.com/bmad-code-org/BMAD-METHOD) |
+| **SuperClaude Framework** | Claude Code commands, personas and modes; overlaps other skill packs, pick one. | core | `curated` | [GitHub](https://github.com/SuperClaude-Org/SuperClaude_Framework) |
+| **Ruflo (Claude Flow)** | Multi-agent swarm harness for Claude Code; heavy, isolate and audit before use. | ai-agents | `curated` | [GitHub](https://github.com/ruvnet/ruflo) |
+| **Continue** | Open-source IDE coding agent with configurable models and checks. | core | `curated` | [GitHub](https://github.com/continuedev/continue) |
+| **Kilo Code** | Open-source IDE coding agent with modes and bring-your-own-model. | core | `curated` | [GitHub](https://github.com/Kilo-Org/kilocode) |
+| **goose** | Extensible local agent with MCP extensions and any LLM provider. | core, ai-agents | `curated` | [GitHub](https://github.com/aaif-goose/goose) |
+| **Codex CLI** | OpenAI's terminal coding agent with sandboxed execution. | core | `curated` | [GitHub](https://github.com/openai/codex) |
+| **Gemini CLI** | Google's terminal coding agent with a large context window and free tier. | core | `curated` | [GitHub](https://github.com/google-gemini/gemini-cli) |
+| **Awesome Claude Code** | Curated index of Claude Code skills, hooks, commands and workflows. | core, ai-agents | `curated` | [GitHub](https://github.com/hesreallyhim/awesome-claude-code) |
+| **Claude Code Templates** | Registry and CLI for Claude Code agents, commands, hooks and MCP configs; audit each item. | core, ai-agents | `curated` | [GitHub](https://github.com/davila7/claude-code-templates) |
+| **DSPy** | Compile and optimize LLM prompts and pipelines against metrics instead of hand-tuning. | ai-agents | `curated` | [GitHub](https://github.com/stanfordnlp/dspy) |
+| **LLMLingua** | Compress long prompts to reduce tokens and latency with small quality loss. | ai-agents | `curated` | [GitHub](https://github.com/microsoft/LLMLingua) |
+| **GPTCache** | Semantic cache for repeated LLM calls; verify hit quality before trusting it. | ai-agents, saas | `curated` | [GitHub](https://github.com/zilliztech/GPTCache) |
+| **Langfuse** | Self-hostable LLM tracing, cost, evals and prompt management; check license. | ai-agents, saas | `curated` | [GitHub](https://github.com/langfuse/langfuse) |
+| **Instructor** | Validated structured outputs with retries via Pydantic models. | ai-agents, saas | `curated` | [GitHub](https://github.com/567-labs/instructor) |
+| **Outlines** | Constrain generation to JSON schemas, regex or grammars for reliable output. | ai-agents | `curated` | [GitHub](https://github.com/dottxt-ai/outlines) |
+| **vLLM** | High-throughput self-hosted LLM serving on CUDA GPUs. | ai-agents, devops | `curated` | [GitHub](https://github.com/vllm-project/vllm) |
+| **llama.cpp** | Run quantized GGUF models locally on CPU/GPU/Apple Silicon at near-zero cost. | ai-agents, robotics | `curated` | [GitHub](https://github.com/ggml-org/llama.cpp) |
+| **mlx-lm** | Run and fine-tune LLMs on Apple Silicon with MLX. | ai-agents | `curated` | [GitHub](https://github.com/ml-explore/mlx-lm) |
+| **ast-grep** | Structural code search, lint and rewrite; precise agent edits instead of regex. | core, fullstack | `curated` | [GitHub](https://github.com/ast-grep/ast-grep) |
+| **Biome** | Fast JS/TS formatter and linter in one binary for quick agent feedback loops. | fullstack, saas | `curated` | [GitHub](https://github.com/biomejs/biome) |
+| **Ruff** | Very fast Python linter and formatter for tight agent feedback loops. | core, fullstack, ai-agents | `curated` | [GitHub](https://github.com/astral-sh/ruff) |
+| **pre-commit** | Run lint, format and secret checks on every commit, agent-made or not. | core, devops | `curated` | [GitHub](https://github.com/pre-commit/pre-commit) |
+| **PR-Agent** | Open-source automated PR review, description and suggestions; bring your own model key. | devops, saas | `curated` | [GitHub](https://github.com/The-PR-Agent/pr-agent) |
+| **Crawl4AI** | Crawl web pages into LLM-ready Markdown for docs and RAG. | ai-agents | `curated` | [GitHub](https://github.com/unclecode/crawl4ai) |
+| **Firecrawl** | Turn websites into LLM-ready data; AGPL, keep it a separate service. | ai-agents | `curated` | [GitHub](https://github.com/firecrawl/firecrawl) |
+| **Chrome DevTools MCP** | Let agents inspect console, network and performance in Chrome to verify UI fixes. | fullstack, saas | `curated` | [GitHub](https://github.com/ChromeDevTools/chrome-devtools-mcp) |
+| **PAL MCP Server** | Have the main agent consult other models for review and second opinions; check license. | ai-agents | `curated` | [GitHub](https://github.com/BeehiveInnovations/pal-mcp-server) |
+| **Claude Squad** | Run several terminal agents in parallel, each in its own git worktree; AGPL. | ai-agents, core | `curated` | [GitHub](https://github.com/smtg-ai/claude-squad) |
+| **Mem0** | Memory layer for agents and apps; review what is stored and where. | ai-agents, saas | `curated` | [GitHub](https://github.com/mem0ai/mem0) |

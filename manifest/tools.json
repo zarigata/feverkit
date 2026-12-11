@@ -872,6 +872,632 @@
       "priority": 2,
       "delivery": "manual",
       "verified_repo": true
+    },
+    {
+      "id": "promptup",
+      "name": "PromptUp",
+      "repo": "zeglin/promptup",
+      "url": "https://github.com/zeglin/promptup",
+      "category": "prompting",
+      "profiles": [
+        "core"
+      ],
+      "summary": "Rewrite vague prompts into clearer, structured instructions before the agent runs; small project, review it.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "caveman",
+      "name": "Caveman (incl. CaveCrew)",
+      "repo": "JuliusBrussee/caveman",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "category": "cost",
+      "profiles": [
+        "core",
+        "ai-agents"
+      ],
+      "summary": "Terse-output skills plus CaveCrew compressed subagents to cut tokens and stretch context.",
+      "source": "curated",
+      "priority": 1,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "chisle",
+      "name": "Chisle",
+      "repo": "JayPokale/Chisle",
+      "url": "https://github.com/JayPokale/Chisle",
+      "category": "cost",
+      "profiles": [
+        "core"
+      ],
+      "summary": "Cut agent token spend via terse prose, YAGNI-first code and smaller tool output.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "ccusage",
+      "name": "ccusage",
+      "repo": "ccusage/ccusage",
+      "url": "https://github.com/ccusage/ccusage",
+      "category": "cost",
+      "profiles": [
+        "core",
+        "ai-agents"
+      ],
+      "summary": "Report Claude Code and agent token usage and cost from local logs.",
+      "source": "curated",
+      "priority": 1,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "claude-code-router",
+      "name": "Claude Code Router",
+      "repo": "musistudio/claude-code-router",
+      "url": "https://github.com/musistudio/claude-code-router",
+      "category": "llm",
+      "profiles": [
+        "ai-agents",
+        "core"
+      ],
+      "summary": "Route coding-agent requests to cheaper or task-specific models; review provider terms.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "litellm",
+      "name": "LiteLLM",
+      "repo": "BerriAI/litellm",
+      "url": "https://github.com/BerriAI/litellm",
+      "category": "llm",
+      "profiles": [
+        "ai-agents",
+        "devops",
+        "saas"
+      ],
+      "summary": "OpenAI-compatible gateway for 100+ providers with budgets, fallbacks and cost tracking; check license.",
+      "source": "curated",
+      "priority": 1,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "serena",
+      "name": "Serena",
+      "repo": "oraios/serena",
+      "url": "https://github.com/oraios/serena",
+      "category": "context",
+      "profiles": [
+        "core",
+        "ai-agents"
+      ],
+      "summary": "Symbol-level code retrieval and editing over MCP so agents read less and edit precisely; check license.",
+      "source": "curated",
+      "priority": 1,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "code2prompt",
+      "name": "code2prompt",
+      "repo": "mufeedvh/code2prompt",
+      "url": "https://github.com/mufeedvh/code2prompt",
+      "category": "context",
+      "profiles": [
+        "core"
+      ],
+      "summary": "Pack a filtered codebase into one prompt with tree and token count.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "gitingest",
+      "name": "Gitingest",
+      "repo": "coderamp-labs/gitingest",
+      "url": "https://github.com/coderamp-labs/gitingest",
+      "category": "context",
+      "profiles": [
+        "core",
+        "ai-agents"
+      ],
+      "summary": "Turn a Git repository into a prompt-friendly text digest.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "task-master",
+      "name": "Task Master",
+      "repo": "eyaltoledano/claude-task-master",
+      "url": "https://github.com/eyaltoledano/claude-task-master",
+      "category": "workflow",
+      "profiles": [
+        "core",
+        "fullstack"
+      ],
+      "summary": "Break a PRD into dependency-ordered tasks agents can execute one at a time; check license.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "bmad-method",
+      "name": "BMAD Method",
+      "repo": "bmad-code-org/BMAD-METHOD",
+      "url": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "category": "workflow",
+      "profiles": [
+        "core",
+        "saas"
+      ],
+      "summary": "Agile role-based planning-to-delivery workflow for AI-driven development; check license.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "superclaude",
+      "name": "SuperClaude Framework",
+      "repo": "SuperClaude-Org/SuperClaude_Framework",
+      "url": "https://github.com/SuperClaude-Org/SuperClaude_Framework",
+      "category": "skills",
+      "profiles": [
+        "core"
+      ],
+      "summary": "Claude Code commands, personas and modes; overlaps other skill packs, pick one.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "ruflo",
+      "name": "Ruflo (Claude Flow)",
+      "repo": "ruvnet/ruflo",
+      "url": "https://github.com/ruvnet/ruflo",
+      "category": "orchestration",
+      "profiles": [
+        "ai-agents"
+      ],
+      "summary": "Multi-agent swarm harness for Claude Code; heavy, isolate and audit before use.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "continue",
+      "name": "Continue",
+      "repo": "continuedev/continue",
+      "url": "https://github.com/continuedev/continue",
+      "category": "coding",
+      "profiles": [
+        "core"
+      ],
+      "summary": "Open-source IDE coding agent with configurable models and checks.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "kilocode",
+      "name": "Kilo Code",
+      "repo": "Kilo-Org/kilocode",
+      "url": "https://github.com/Kilo-Org/kilocode",
+      "category": "coding",
+      "profiles": [
+        "core"
+      ],
+      "summary": "Open-source IDE coding agent with modes and bring-your-own-model.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "goose",
+      "name": "goose",
+      "repo": "aaif-goose/goose",
+      "url": "https://github.com/aaif-goose/goose",
+      "category": "coding",
+      "profiles": [
+        "core",
+        "ai-agents"
+      ],
+      "summary": "Extensible local agent with MCP extensions and any LLM provider.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "codex-cli",
+      "name": "Codex CLI",
+      "repo": "openai/codex",
+      "url": "https://github.com/openai/codex",
+      "category": "coding",
+      "profiles": [
+        "core"
+      ],
+      "summary": "OpenAI's terminal coding agent with sandboxed execution.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "repo": "google-gemini/gemini-cli",
+      "url": "https://github.com/google-gemini/gemini-cli",
+      "category": "coding",
+      "profiles": [
+        "core"
+      ],
+      "summary": "Google's terminal coding agent with a large context window and free tier.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "awesome-claude-code",
+      "name": "Awesome Claude Code",
+      "repo": "hesreallyhim/awesome-claude-code",
+      "url": "https://github.com/hesreallyhim/awesome-claude-code",
+      "category": "reference",
+      "profiles": [
+        "core",
+        "ai-agents"
+      ],
+      "summary": "Curated index of Claude Code skills, hooks, commands and workflows.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "reference",
+      "verified_repo": true
+    },
+    {
+      "id": "claude-code-templates",
+      "name": "Claude Code Templates",
+      "repo": "davila7/claude-code-templates",
+      "url": "https://github.com/davila7/claude-code-templates",
+      "category": "skills",
+      "profiles": [
+        "core",
+        "ai-agents"
+      ],
+      "summary": "Registry and CLI for Claude Code agents, commands, hooks and MCP configs; audit each item.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "dspy",
+      "name": "DSPy",
+      "repo": "stanfordnlp/dspy",
+      "url": "https://github.com/stanfordnlp/dspy",
+      "category": "prompting",
+      "profiles": [
+        "ai-agents"
+      ],
+      "summary": "Compile and optimize LLM prompts and pipelines against metrics instead of hand-tuning.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "llmlingua",
+      "name": "LLMLingua",
+      "repo": "microsoft/LLMLingua",
+      "url": "https://github.com/microsoft/LLMLingua",
+      "category": "cost",
+      "profiles": [
+        "ai-agents"
+      ],
+      "summary": "Compress long prompts to reduce tokens and latency with small quality loss.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "gptcache",
+      "name": "GPTCache",
+      "repo": "zilliztech/GPTCache",
+      "url": "https://github.com/zilliztech/GPTCache",
+      "category": "cost",
+      "profiles": [
+        "ai-agents",
+        "saas"
+      ],
+      "summary": "Semantic cache for repeated LLM calls; verify hit quality before trusting it.",
+      "source": "curated",
+      "priority": 4,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "langfuse",
+      "name": "Langfuse",
+      "repo": "langfuse/langfuse",
+      "url": "https://github.com/langfuse/langfuse",
+      "category": "observability",
+      "profiles": [
+        "ai-agents",
+        "saas"
+      ],
+      "summary": "Self-hostable LLM tracing, cost, evals and prompt management; check license.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "instructor",
+      "name": "Instructor",
+      "repo": "567-labs/instructor",
+      "url": "https://github.com/567-labs/instructor",
+      "category": "reliability",
+      "profiles": [
+        "ai-agents",
+        "saas"
+      ],
+      "summary": "Validated structured outputs with retries via Pydantic models.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "outlines",
+      "name": "Outlines",
+      "repo": "dottxt-ai/outlines",
+      "url": "https://github.com/dottxt-ai/outlines",
+      "category": "reliability",
+      "profiles": [
+        "ai-agents"
+      ],
+      "summary": "Constrain generation to JSON schemas, regex or grammars for reliable output.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "vllm",
+      "name": "vLLM",
+      "repo": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "category": "llm",
+      "profiles": [
+        "ai-agents",
+        "devops"
+      ],
+      "summary": "High-throughput self-hosted LLM serving on CUDA GPUs.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "llama-cpp",
+      "name": "llama.cpp",
+      "repo": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "category": "llm",
+      "profiles": [
+        "ai-agents",
+        "robotics"
+      ],
+      "summary": "Run quantized GGUF models locally on CPU/GPU/Apple Silicon at near-zero cost.",
+      "source": "curated",
+      "priority": 1,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "mlx-lm",
+      "name": "mlx-lm",
+      "repo": "ml-explore/mlx-lm",
+      "url": "https://github.com/ml-explore/mlx-lm",
+      "category": "llm",
+      "profiles": [
+        "ai-agents"
+      ],
+      "summary": "Run and fine-tune LLMs on Apple Silicon with MLX.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "ast-grep",
+      "name": "ast-grep",
+      "repo": "ast-grep/ast-grep",
+      "url": "https://github.com/ast-grep/ast-grep",
+      "category": "devtools",
+      "profiles": [
+        "core",
+        "fullstack"
+      ],
+      "summary": "Structural code search, lint and rewrite; precise agent edits instead of regex.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "biome",
+      "name": "Biome",
+      "repo": "biomejs/biome",
+      "url": "https://github.com/biomejs/biome",
+      "category": "devtools",
+      "profiles": [
+        "fullstack",
+        "saas"
+      ],
+      "summary": "Fast JS/TS formatter and linter in one binary for quick agent feedback loops.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "ruff",
+      "name": "Ruff",
+      "repo": "astral-sh/ruff",
+      "url": "https://github.com/astral-sh/ruff",
+      "category": "devtools",
+      "profiles": [
+        "core",
+        "fullstack",
+        "ai-agents"
+      ],
+      "summary": "Very fast Python linter and formatter for tight agent feedback loops.",
+      "source": "curated",
+      "priority": 1,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "pre-commit",
+      "name": "pre-commit",
+      "repo": "pre-commit/pre-commit",
+      "url": "https://github.com/pre-commit/pre-commit",
+      "category": "devtools",
+      "profiles": [
+        "core",
+        "devops"
+      ],
+      "summary": "Run lint, format and secret checks on every commit, agent-made or not.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "pr-agent",
+      "name": "PR-Agent",
+      "repo": "The-PR-Agent/pr-agent",
+      "url": "https://github.com/The-PR-Agent/pr-agent",
+      "category": "review",
+      "profiles": [
+        "devops",
+        "saas"
+      ],
+      "summary": "Open-source automated PR review, description and suggestions; bring your own model key.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "crawl4ai",
+      "name": "Crawl4AI",
+      "repo": "unclecode/crawl4ai",
+      "url": "https://github.com/unclecode/crawl4ai",
+      "category": "context",
+      "profiles": [
+        "ai-agents"
+      ],
+      "summary": "Crawl web pages into LLM-ready Markdown for docs and RAG.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "repo": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "category": "context",
+      "profiles": [
+        "ai-agents"
+      ],
+      "summary": "Turn websites into LLM-ready data; AGPL, keep it a separate service.",
+      "source": "curated",
+      "priority": 4,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "name": "Chrome DevTools MCP",
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "category": "browser",
+      "profiles": [
+        "fullstack",
+        "saas"
+      ],
+      "summary": "Let agents inspect console, network and performance in Chrome to verify UI fixes.",
+      "source": "curated",
+      "priority": 1,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "pal-mcp",
+      "name": "PAL MCP Server",
+      "repo": "BeehiveInnovations/pal-mcp-server",
+      "url": "https://github.com/BeehiveInnovations/pal-mcp-server",
+      "category": "mcp",
+      "profiles": [
+        "ai-agents"
+      ],
+      "summary": "Have the main agent consult other models for review and second opinions; check license.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "claude-squad",
+      "name": "Claude Squad",
+      "repo": "smtg-ai/claude-squad",
+      "url": "https://github.com/smtg-ai/claude-squad",
+      "category": "orchestration",
+      "profiles": [
+        "ai-agents",
+        "core"
+      ],
+      "summary": "Run several terminal agents in parallel, each in its own git worktree; AGPL.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "mem0",
+      "name": "Mem0",
+      "repo": "mem0ai/mem0",
+      "url": "https://github.com/mem0ai/mem0",
+      "category": "memory",
+      "profiles": [
+        "ai-agents",
+        "saas"
+      ],
+      "summary": "Memory layer for agents and apps; review what is stored and where.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
     }
   ]
 }

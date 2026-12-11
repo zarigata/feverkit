@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add 40 curated repositories for cheaper, faster and more reliable agent coding (PromptUp, Caveman/CaveCrew, ccusage, Serena, LiteLLM and others); catalog now lists 95.
+
 ## v0.1.0 — 2026-11-12
 
 - Initial 44-project catalog: 16 Daily Dev Drops-linked projects, independent Unslop candidate, and 27 additional verified GitHub repositories.
