@@ -22,3 +22,7 @@ The output is a real GLB 2.0 file with geometry, normals, indexed triangles, mat
 
 ## Completion standard
 Persist brief, plan, state, asset provenance and evidence under .gameforge/ in the target project. Require a playable vertical slice, actual engine import, tests and visual review; report unavailable tools and untested targets. The plugin is guidance and tooling, not a guarantee that an LLM will autonomously create a finished game.
+
+## First-party Observer MCP
+
+Use [GameForge Observer](observer/README.md) for owned game execution, live runtime state, screenshots, input, FPS/memory, console diagnostics and non-visual X-ray. Complement it with editor MCP and Blender for deeper authoring.

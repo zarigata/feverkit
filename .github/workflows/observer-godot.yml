@@ -1,0 +1,32 @@
+name: Observer Godot runtime smoke
+on:
+  push:
+    paths:
+      - 'plugins/gameforge/observer/**'
+      - 'tests/observer_godot_smoke.py'
+      - '.github/workflows/observer-godot.yml'
+  pull_request:
+    paths:
+      - 'plugins/gameforge/observer/**'
+      - 'tests/observer_godot_smoke.py'
+      - '.github/workflows/observer-godot.yml'
+permissions:
+  contents: read
+jobs:
+  godot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download pinned Godot release
+        run: |
+          curl --fail --location --retry 3 -o godot.zip https://github.com/godotengine/godot-builds/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          chmod +x Godot_v4.4.1-stable_linux.x86_64
+      - name: Exercise actual engine and runtime bridge
+        run: python3 tests/observer_godot_smoke.py "$PWD/Godot_v4.4.1-stable_linux.x86_64"
+      - name: Exercise rendered viewport under Xvfb
+        run: xvfb-run -a python3 tests/observer_godot_smoke.py "$PWD/Godot_v4.4.1-stable_linux.x86_64" --gui

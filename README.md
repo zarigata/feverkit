@@ -136,3 +136,7 @@ Maintained as a practical engineering starting point, not as a promise that 105 
 ## GameForge for Cursor
 
 A native Cursor plugin for intent-to-game planning, Godot implementation, original 3D asset generation and evidence-driven playtesting. See [GameForge setup](plugins/gameforge/README.md). The game profile also includes the portable GameForge skill. All upstream MCPs remain opt-in.
+
+## GameForge Observer MCP
+
+First-party live game observation, input, screenshots, non-visual X-ray, profiling, source inventory and procedural assets for any compatible stdio MCP coding client. See [setup and limits](plugins/gameforge/observer/README.md).

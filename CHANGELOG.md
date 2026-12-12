@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Introduce first-party GameForge Observer MCP and debug runtime bridge, non-visual X-ray, input, screenshots, metrics, file and asset tools; explicit install only.
+
 - Add ten Godot/3D development repositories (105 total), a portable GameForge skill and a native Cursor plugin with intent, art and verification workflows plus an offline procedural GLB generator.
 
 - Add 40 curated repositories for cheaper, faster and more reliable agent coding (PromptUp, Caveman/CaveCrew, ccusage, Serena, LiteLLM and others); catalog now lists 95.
