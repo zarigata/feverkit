@@ -4,7 +4,7 @@
 
 > **From one repository URL to a tailored AI coding environment.** FeverKit helps Claude Code, Codex, OpenCode, and other coding agents *plan* what a project needs and install a small set of portable, local Markdown skills. Heavy third-party tools remain opt-in and independently reviewed.
 
-**95 reviewed GitHub repository destinations · 9 profiles · 17 original skills · 13 original Claude subagents · Python standard library only.**
+**105 reviewed GitHub repository destinations · 9 profiles · 18 original skills · 13 original Claude subagents · Python standard library only.**
 
 Created by the FeverDream ecosystem · [feverdream.dev](https://feverdream.dev/)  
 Research inspiration: [Daily Dev Drops](https://devdailydrops.pages.dev/) by [@hayderdotdev](https://www.instagram.com/hayderdotdev/). This is an **independent** project, not endorsed by those upstream maintainers.
@@ -94,7 +94,7 @@ manifest/
   profiles.json                  Skills and agents selected per profile
   site-routes.json               Daily Dev Drops route status with caveats
 .claude/agents/                 13 original specialist subagents
-.claude/skills/                 17 original reusable project skills
+.claude/skills/                 18 original reusable project skills
  tools/feverkit.py               Stdlib-only CLI: plan/apply/catalog/vendor
  tools/crawl_daily_dev_drops.py  Optional web-browser research crawler
  docs/
@@ -131,4 +131,8 @@ See [the full catalog](docs/catalog.md), [recipes](docs/recipes/), [trust model]
 - The CLI cannot infer your stack perfectly, safely automate every third-party installer, grant cloud credentials, or guarantee agent compliance. Review the plan.
 - **License:** MIT applies to the original FeverKit materials and CLI, **not** to linked third-party repositories.
 
-Maintained as a practical engineering starting point, not as a promise that 95 tools must all be installed.
+Maintained as a practical engineering starting point, not as a promise that 105 tools must all be installed.
+
+## GameForge for Cursor
+
+A native Cursor plugin for intent-to-game planning, Godot implementation, original 3D asset generation and evidence-driven playtesting. See [GameForge setup](plugins/gameforge/README.md). The game profile also includes the portable GameForge skill. All upstream MCPs remain opt-in.

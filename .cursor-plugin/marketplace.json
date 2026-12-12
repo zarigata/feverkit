@@ -1,0 +1,17 @@
+{
+  "name": "feverkit",
+  "owner": {
+    "name": "FeverDream"
+  },
+  "metadata": {
+    "description": "FeverKit agent development plugins",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "gameforge",
+      "source": "./plugins/gameforge",
+      "description": "Build Godot games from intent with 3D assets and verified playtests."
+    }
+  ]
+}

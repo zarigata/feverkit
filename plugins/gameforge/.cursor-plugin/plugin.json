@@ -1,0 +1,18 @@
+{
+  "name": "gameforge",
+  "displayName": "FeverKit GameForge",
+  "version": "0.1.0",
+  "description": "Intent-to-playable Godot workflow, original 3D assets, and evidence-driven game QA.",
+  "author": {
+    "name": "FeverDream"
+  },
+  "license": "MIT",
+  "keywords": [
+    "godot",
+    "blender",
+    "3d",
+    "game-development",
+    "playtesting",
+    "mcp"
+  ]
+}

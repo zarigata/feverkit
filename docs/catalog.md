@@ -1,4 +1,4 @@
-# FeverKit catalog — 95 verified GitHub repositories
+# FeverKit catalog — 105 verified GitHub repositories
 
 Source tags: `ddd-repos` = Daily Dev Drops `/repos`; `ddd-plugins` = `/plugins`; `independent` = relevant candidate *not* confirmed in Daily Dev Drops route; `curated` = independently chosen for FeverKit.
 
@@ -142,3 +142,18 @@ Token savers, prompt improvers, context packers, model routers, structured-outpu
 | **PAL MCP Server** | Have the main agent consult other models for review and second opinions; check license. | ai-agents | `curated` | [GitHub](https://github.com/BeehiveInnovations/pal-mcp-server) |
 | **Claude Squad** | Run several terminal agents in parallel, each in its own git worktree; AGPL. | ai-agents, core | `curated` | [GitHub](https://github.com/smtg-ai/claude-squad) |
 | **Mem0** | Memory layer for agents and apps; review what is stored and where. | ai-agents, saas | `curated` | [GitHub](https://github.com/mem0ai/mem0) |
+
+## Godot / GameForge additions (repository destinations checked 2026-12-12)
+
+| Tool | Purpose | Profiles | Provenance | Repository |
+|---|---|---|---|---|
+| **Godot MCP Toolkit** | Editor/runtime MCP for scenes, scripts, nodes, input and playtest evidence. | game | `curated` | [GitHub](https://github.com/NPGameDev/godot-mcp-toolkit) |
+| **MCP for Blender** | Create and refine 3D meshes, materials and scenes through Blender; inspect generated art. | game | `curated` | [GitHub](https://github.com/ahujasid/mcp-for-blender) |
+| **GUT** | Godot unit tests and integration tests for GDScript. | game | `curated` | [GitHub](https://github.com/bitwes/Gut) |
+| **GdUnit4** | Alternative Godot test framework; select one runner for new projects. | game | `curated` | [GitHub](https://github.com/godot-gdunit-labs/gdUnit4) |
+| **GDScript Toolkit** | GDScript linting and formatting; match the engine language version. | game | `curated` | [GitHub](https://github.com/Scony/godot-gdscript-toolkit) |
+| **Terrain3D** | Editable large 3D terrain and landscape rendering; check GDExtension compatibility. | game | `curated` | [GitHub](https://github.com/TokisanGames/Terrain3D) |
+| **Cyclops Level Builder** | Level blockout and geometry editing inside Godot. | game | `curated` | [GitHub](https://github.com/blackears/cyclopsLevelBuilder) |
+| **Godot Voxel** | Voxel terrain and streaming for voxel games; verify matching engine builds. | game | `curated` | [GitHub](https://github.com/Zylann/godot_voxel) |
+| **Godot Demo Projects** | Official engine examples; select the branch matching the installed Godot release. | game | `curated` | [GitHub](https://github.com/godotengine/godot-demo-projects) |
+| **glTF Validator** | Validate GLB/glTF assets before importing into Godot. | game | `curated` | [GitHub](https://github.com/KhronosGroup/glTF-Validator) |

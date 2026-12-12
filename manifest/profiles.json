@@ -41,7 +41,8 @@
       "description": "Godot, Unity, Rust and browser game development, engine tools, OpenGame prototyping and visual verification.",
       "skills": [
         "game-testing",
-        "opengame-development"
+        "opengame-development",
+        "godot-gameforge"
       ],
       "agents": [
         "game-engineer"

@@ -10,3 +10,7 @@ Profiles: `core,game,devops`
 6. Test releases and packaging on each target OS. Preserve working features and asset attribution.
 
 Example research repo: `javascript-tetris` is a **test fixture**, not a game-engine dependency.
+
+## GameForge route
+
+Use [GameForge](../../plugins/gameforge/README.md) for Godot 4 projects: intent contract, vertical slice, original assets, engine import, deterministic tests, visual playtest and bounded repair loop. Install only the tools appropriate to the actual game. Prefer one Godot MCP and one test runner. Do not substitute browser prototypes for an explicitly native game.
