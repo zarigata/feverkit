@@ -96,6 +96,13 @@ func _node_data(node: Node) -> Dictionary:
 	if node is Node2D:
 		d["position"] = _v2(node.global_position)
 		d["screen_position"] = _v2(node.get_global_transform_with_canvas().origin)
+	if node is Sprite2D and node.texture != null:
+		var local_rect: Rect2 = node.get_rect()
+		var transform: Transform2D = node.get_global_transform_with_canvas()
+		var bounds = Rect2(transform * local_rect.position, Vector2.ZERO)
+		for corner in [Vector2(local_rect.end.x,local_rect.position.y),local_rect.end,Vector2(local_rect.position.x,local_rect.end.y)]:
+			bounds = bounds.expand(transform * corner)
+		d["sprite_rect"] = _rect(bounds)
 	if node is Node3D:
 		d["position"] = _v3(node.global_position)
 		d["rotation"] = _v3(node.global_rotation)
@@ -168,10 +175,13 @@ func _dispatch(op: String,args: Dictionary) -> Dictionary:
 			var snap = _snapshot(clampi(int(args.get("limit",350)),1,350))
 			var candidates: Array = []
 			for item in snap.nodes:
-				for key in ["ui_rect","projected_aabb"]:
+				for key in ["ui_rect","sprite_rect","projected_aabb"]:
 					if item.has(key):
 						var r = item[key]
 						if Rect2(r[0],r[1],r[2],r[3]).has_point(point):
+							if item.has("clipped_rect"):
+								var cr = item["clipped_rect"]
+								item["point_in_clipped_rect"] = Rect2(cr[0],cr[1],cr[2],cr[3]).has_point(point)
 							candidates.append(item)
 							break
 			return {"point":_v2(point),"candidates":candidates,"focus":snap.focus,"hovered_control":snap.hovered_control,"possibly_truncated":snap.possibly_truncated,

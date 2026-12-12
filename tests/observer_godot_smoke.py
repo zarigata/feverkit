@@ -48,21 +48,29 @@ func _input(event):
             m.install(root)
             imp=o.call("observer_import",{})
             assert imp["exit_code"]==0 and not imp["errors_detected"],imp
-            o.call("observer_launch",{"headless":True})
+            gui="--gui" in sys.argv
+            o.call("observer_launch",{"headless":not gui})
             snap=o.call("observer_snapshot",{})
             assert any(n["path"]=="/root/Main/Status" for n in snap["nodes"]),snap
             x=o.call("observer_xray",{"x":20,"y":20})
             assert any(n["path"]=="/root/Main/Status" for n in x["candidates"]),x
+            o.call("observer_checkpoint",{"name":"before"})
             o.call("observer_input",{"kind":"key","name":"A","hold_ms":80})
             assert o.call("observer_assert",{"path":"/root/Main/Status","text":"key-ok"})["passed"]
+            diff=o.call("observer_compare",{"name":"before"})
+            assert any(n["path"]=="/root/Main/Status" and "text" in n["changes"] for n in diff["changed"]),diff
             o.call("observer_input",{"kind":"action","name":"smoke_action","hold_ms":80})
             assert o.call("observer_assert",{"path":"/root/Main/Status","text":"action-ok"})["passed"]
             assert len(o.call("observer_profile",{"samples":3,"interval_ms":100})["samples"])==3
             o.call("observer_asset",{"path":"assets/test.glb","recipe":{"parts":[{"size":[1,1,1]}]}})
             assert (root/"assets/test.glb").read_bytes()[:4]==b"glTF"
-            try: o.call("observer_screenshot",{})
-            except ValueError as e: assert "headless" in str(e)
-            else: raise AssertionError("headless screenshot should fail")
+            if gui:
+                data,raw=o.call("observer_screenshot",{"image":True})
+                assert raw.startswith(b"\x89PNG\r\n\x1a\n") and data["width"]>0 and (root/data["path"]).is_file(),data
+            else:
+                try: o.call("observer_screenshot",{})
+                except ValueError as e: assert "headless" in str(e)
+                else: raise AssertionError("headless screenshot should fail")
             print("Observer Godot smoke PASS")
         finally:
             print(json.dumps(o.logs(100),indent=2))

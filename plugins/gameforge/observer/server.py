@@ -83,6 +83,8 @@ tool("observer_profile","Sample FPS, frame interval, memory and render counters 
 tool("observer_inspect","Read a live node by absolute scene path, including safe engine properties.",{"path":s()},["path"],True)
 tool("observer_asset","Generate a real original modular GLB in assets/ without overwriting.",{"path":s(),"recipe":{"type":"object"}},["path","recipe"])
 tool("observer_diagnose","Gather non-visual evidence, error tail, focus, clipped/hidden controls and slow-frame indicators.",{"limit":i(1,350)},readonly=True)
+tool("observer_checkpoint","Capture a named bounded structured baseline in memory.",{"name":s(),"limit":i(1,350)},["name"],True)
+tool("observer_compare","Compare current runtime state with a named baseline; show changed nodes, focus and metrics.",{"name":s()},["name"],True)
 tool("observer_assert","Check explicit runtime node existence, visibility, text, or FPS threshold.",{"path":s(),"visible":b(),"text":s(),"min_fps":n()},readonly=True)
 
 class Observer:
@@ -90,7 +92,7 @@ class Observer:
         self.root=Path(root).expanduser().resolve()
         if not (self.root/"project.godot").is_file(): raise ValueError("project.godot not found")
         self.godot=godot or shutil.which("godot") or shutil.which("godot4") or ("/Applications/Godot.app/Contents/MacOS/Godot" if Path("/Applications/Godot.app/Contents/MacOS/Godot").is_file() else None)
-        self.proc=None; self.session=None; self.log=None; self.headless=False
+        self.proc=None; self.session=None; self.log=None; self.headless=False; self.checkpoints={}
     def running(self):
         return self.proc is not None and self.proc.poll() is None
     def stop(self):
@@ -211,6 +213,22 @@ class Observer:
             snap=self.rpc("snapshot",a); controls=[x for x in snap["nodes"] if "ui_rect" in x]
             warnings=[{"path":x["path"],"reason":"hidden" if not x.get("visible",True) else "outside viewport or zero area"} for x in controls if not x.get("visible",True) or not x.get("in_viewport",True)]
             return {"snapshot":snap,"suspect_controls":warnings[:50],"logs":self.logs(80),"note":"Heuristics, not pixel proof; use xray at a failing coordinate and inspect source."}
+        if name=="observer_checkpoint":
+            label=a["name"]
+            if not label or len(label)>80: raise ValueError("checkpoint name must be 1..80 characters")
+            if label not in self.checkpoints and len(self.checkpoints)>=12: raise ValueError("12 checkpoint limit; reuse a name")
+            snap=self.rpc("snapshot",{"limit":a.get("limit",350)})
+            self.checkpoints[label]=(a.get("limit",350),snap)
+            return {"name":label,"nodes":len(snap["nodes"]),"possibly_truncated":snap["possibly_truncated"]}
+        if name=="observer_compare":
+            if a["name"] not in self.checkpoints: raise ValueError("unknown checkpoint")
+            limit,before=self.checkpoints[a["name"]]; after=self.rpc("snapshot",{"limit":limit})
+            old={x["path"]:x for x in before["nodes"]}; new={x["path"]:x for x in after["nodes"]}
+            changed=[]
+            for path in sorted(old.keys() & new.keys()):
+                diff={k:{"before":old[path].get(k),"after":new[path].get(k)} for k in old[path].keys() | new[path].keys() if old[path].get(k)!=new[path].get(k)}
+                if diff: changed.append({"path":path,"changes":diff})
+            return {"added":sorted(new.keys()-old.keys()),"removed":sorted(old.keys()-new.keys()),"changed":changed[:100],"changed_count":len(changed),"focus_before":before["focus"],"focus_after":after["focus"],"metrics_before":before["metrics"],"metrics_after":after["metrics"],"possibly_truncated":before["possibly_truncated"] or after["possibly_truncated"],"note":"Added/removed are observed paths, not proof of creation/deletion if snapshots truncate."}
         if name=="observer_assert":
             checks=[]
             if "path" in a:

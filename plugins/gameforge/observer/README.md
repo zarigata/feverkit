@@ -33,3 +33,5 @@ This initial implementation covers runtime rather than full editor mutation. It 
 
 ## Runtime CI
 The separate Observer Godot workflow downloads the official pinned Godot 4.4.1 Linux binary, starts a temporary fixture, verifies live node data, key and action input, X-ray, profiling, GLB creation, and confirms headless screenshot failure is explicit. This does not replace graphical cross-platform testing.
+
+Use observer_checkpoint before a failing interaction and observer_compare afterward to see observed node changes, text, positions, focus and metrics without a vision model. Baselines are bounded and retained in server memory, including across owned game restarts. Sprite2D bounds are also included. Snapshot truncation is reported.

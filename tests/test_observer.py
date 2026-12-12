@@ -31,7 +31,7 @@ class ObserverTest(unittest.TestCase):
     def test_mcp_protocol(self):
         request=lambda method,params={}:m.dispatch(self.o,{"jsonrpc":"2.0","id":1,"method":method,"params":params})
         self.assertEqual(request("initialize",{"protocolVersion":"2025-11-25"})["result"]["protocolVersion"],"2025-11-25")
-        self.assertEqual(len(request("tools/list")["result"]["tools"]),17)
+        self.assertEqual(len(request("tools/list")["result"]["tools"]),19)
         self.assertFalse(request("tools/call",{"name":"observer_status"})["result"]["isError"])
         self.assertTrue(request("tools/call",{"name":"observer_input","arguments":{"kind":"unknown"}})["result"]["isError"])
         self.assertTrue(request("tools/call",{"name":"observer_snapshot"})["result"]["isError"])
