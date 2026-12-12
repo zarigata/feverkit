@@ -4,7 +4,7 @@
 
 > **From one repository URL to a tailored AI coding environment.** FeverKit helps Claude Code, Codex, OpenCode, and other coding agents *plan* what a project needs and install a small set of portable, local Markdown skills. Heavy third-party tools remain opt-in and independently reviewed.
 
-**55 reviewed GitHub repository destinations · 9 profiles · 17 original skills · 13 original Claude subagents · Python standard library only.**
+**95 reviewed GitHub repository destinations · 9 profiles · 17 original skills · 13 original Claude subagents · Python standard library only.**
 
 Created by the FeverDream ecosystem · [feverdream.dev](https://feverdream.dev/)  
 Research inspiration: [Daily Dev Drops](https://devdailydrops.pages.dev/) by [@hayderdotdev](https://www.instagram.com/hayderdotdev/). This is an **independent** project, not endorsed by those upstream maintainers.
@@ -131,4 +131,4 @@ See [the full catalog](docs/catalog.md), [recipes](docs/recipes/), [trust model]
 - The CLI cannot infer your stack perfectly, safely automate every third-party installer, grant cloud credentials, or guarantee agent compliance. Review the plan.
 - **License:** MIT applies to the original FeverKit materials and CLI, **not** to linked third-party repositories.
 
-Maintained as a practical engineering starting point, not as a promise that 55 tools must all be installed.
+Maintained as a practical engineering starting point, not as a promise that 95 tools must all be installed.
