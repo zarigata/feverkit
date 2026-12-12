@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-11-12",
+  "checked_on": "2026-12-12",
   "site": "https://devdailydrops.pages.dev/",
   "tools": [
     {
@@ -1496,6 +1496,156 @@
       "summary": "Memory layer for agents and apps; review what is stored and where.",
       "source": "curated",
       "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "godot-mcp-toolkit",
+      "name": "Godot MCP Toolkit",
+      "repo": "NPGameDev/godot-mcp-toolkit",
+      "url": "https://github.com/NPGameDev/godot-mcp-toolkit",
+      "category": "game",
+      "profiles": [
+        "game"
+      ],
+      "summary": "Editor/runtime MCP for scenes, scripts, nodes, input and playtest evidence.",
+      "source": "curated",
+      "priority": 1,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "blender-mcp",
+      "name": "MCP for Blender",
+      "repo": "ahujasid/mcp-for-blender",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "category": "game",
+      "profiles": [
+        "game"
+      ],
+      "summary": "Create and refine 3D meshes, materials and scenes through Blender; inspect generated art.",
+      "source": "curated",
+      "priority": 1,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "gut",
+      "name": "GUT",
+      "repo": "bitwes/Gut",
+      "url": "https://github.com/bitwes/Gut",
+      "category": "game",
+      "profiles": [
+        "game"
+      ],
+      "summary": "Godot unit tests and integration tests for GDScript.",
+      "source": "curated",
+      "priority": 1,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "gdunit4",
+      "name": "GdUnit4",
+      "repo": "godot-gdunit-labs/gdUnit4",
+      "url": "https://github.com/godot-gdunit-labs/gdUnit4",
+      "category": "game",
+      "profiles": [
+        "game"
+      ],
+      "summary": "Alternative Godot test framework; select one runner for new projects.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "gdscript-toolkit",
+      "name": "GDScript Toolkit",
+      "repo": "Scony/godot-gdscript-toolkit",
+      "url": "https://github.com/Scony/godot-gdscript-toolkit",
+      "category": "game",
+      "profiles": [
+        "game"
+      ],
+      "summary": "GDScript linting and formatting; match the engine language version.",
+      "source": "curated",
+      "priority": 1,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "terrain3d",
+      "name": "Terrain3D",
+      "repo": "TokisanGames/Terrain3D",
+      "url": "https://github.com/TokisanGames/Terrain3D",
+      "category": "game",
+      "profiles": [
+        "game"
+      ],
+      "summary": "Editable large 3D terrain and landscape rendering; check GDExtension compatibility.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "cyclops-level-builder",
+      "name": "Cyclops Level Builder",
+      "repo": "blackears/cyclopsLevelBuilder",
+      "url": "https://github.com/blackears/cyclopsLevelBuilder",
+      "category": "game",
+      "profiles": [
+        "game"
+      ],
+      "summary": "Level blockout and geometry editing inside Godot.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "godot-voxel",
+      "name": "Godot Voxel",
+      "repo": "Zylann/godot_voxel",
+      "url": "https://github.com/Zylann/godot_voxel",
+      "category": "game",
+      "profiles": [
+        "game"
+      ],
+      "summary": "Voxel terrain and streaming for voxel games; verify matching engine builds.",
+      "source": "curated",
+      "priority": 3,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "godot-demo-projects",
+      "name": "Godot Demo Projects",
+      "repo": "godotengine/godot-demo-projects",
+      "url": "https://github.com/godotengine/godot-demo-projects",
+      "category": "game",
+      "profiles": [
+        "game"
+      ],
+      "summary": "Official engine examples; select the branch matching the installed Godot release.",
+      "source": "curated",
+      "priority": 1,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "gltf-validator",
+      "name": "glTF Validator",
+      "repo": "KhronosGroup/glTF-Validator",
+      "url": "https://github.com/KhronosGroup/glTF-Validator",
+      "category": "game",
+      "profiles": [
+        "game"
+      ],
+      "summary": "Validate GLB/glTF assets before importing into Godot.",
+      "source": "curated",
+      "priority": 1,
       "delivery": "manual",
       "verified_repo": true
     }

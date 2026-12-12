@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add ten Godot/3D development repositories (105 total), a portable GameForge skill and a native Cursor plugin with intent, art and verification workflows plus an offline procedural GLB generator.
+
 - Add 40 curated repositories for cheaper, faster and more reliable agent coding (PromptUp, Caveman/CaveCrew, ccusage, Serena, LiteLLM and others); catalog now lists 95.
 
 ## v0.1.0 — 2026-11-12
