@@ -143,9 +143,11 @@ func _snapshot(limit: int) -> Dictionary:
 	var root = get_tree().root
 	var focus = root.gui_get_focus_owner()
 	var camera = root.get_camera_3d()
+	var hovered = root.call("gui_get_hovered_control") if root.has_method("gui_get_hovered_control") else null
 	var current = get_tree().current_scene
 	return {"nodes":nodes,"possibly_truncated":nodes.size() >= limit or queue.size() > index,
 		"viewport":_rect(root.get_visible_rect()),"focus":str(focus.get_path()) if focus != null else null,
+		"hovered_control":str(hovered.get_path()) if hovered != null else null,
 		"camera":str(camera.get_path()) if camera != null else null,"scene":current.scene_file_path if current != null else null,
 		"metrics":_metrics(),"input_actions":InputMap.get_actions()}
 
@@ -172,7 +174,7 @@ func _dispatch(op: String,args: Dictionary) -> Dictionary:
 						if Rect2(r[0],r[1],r[2],r[3]).has_point(point):
 							candidates.append(item)
 							break
-			return {"point":_v2(point),"candidates":candidates,"focus":snap.focus,"possibly_truncated":snap.possibly_truncated,
+			return {"point":_v2(point),"candidates":candidates,"focus":snap.focus,"hovered_control":snap.hovered_control,"possibly_truncated":snap.possibly_truncated,
 				"note":"Bounding-box intersections, not exact draw order or pixel occlusion; subviewports and camera clipping can affect coordinates."}
 		"screenshot":
 			if DisplayServer.get_name() == "headless":
@@ -205,7 +207,7 @@ func _input_command(args: Dictionary) -> Dictionary:
 		key.pressed = true
 		event = key
 		release = key.duplicate()
-		release.pressed = false
+		release.set("pressed", false)
 	elif kind == "action":
 		var action = StringName(args.get("name",""))
 		if not InputMap.has_action(action):
@@ -215,7 +217,7 @@ func _input_command(args: Dictionary) -> Dictionary:
 		press.pressed = true
 		event = press
 		release = press.duplicate()
-		release.pressed = false
+		release.set("pressed", false)
 	elif kind == "click":
 		var click = InputEventMouseButton.new()
 		click.position = point
@@ -224,7 +226,7 @@ func _input_command(args: Dictionary) -> Dictionary:
 		click.pressed = true
 		event = click
 		release = click.duplicate()
-		release.pressed = false
+		release.set("pressed", false)
 	elif kind == "move":
 		var motion = InputEventMouseMotion.new()
 		motion.position = point

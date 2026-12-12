@@ -30,3 +30,6 @@ Runtime mailbox is a private temporary directory inherited by the launched game,
 
 ## Known limits / roadmap
 This initial implementation covers runtime rather than full editor mutation. It does not attach to an independently launched Godot editor, implement GPU frame capture, exact pixel occlusion, accessibility trees for custom-drawn UI, input recording/replay, arbitrary asset generation, Blender control directly, or non-Godot runtime adapters. Projected mesh boxes are approximate (near-plane clipping, subviewports, occlusion, transparent materials). A text-only model can diagnose structure but cannot verify aesthetics. Native editor tooling and Blender MCP remain complementary. No universal best-MCP claim without comparative benchmarks. See tests and CI; real rendered screenshot/interactive workflows need a graphical smoke test.
+
+## Runtime CI
+The separate Observer Godot workflow downloads the official pinned Godot 4.4.1 Linux binary, starts a temporary fixture, verifies live node data, key and action input, X-ray, profiling, GLB creation, and confirms headless screenshot failure is explicit. This does not replace graphical cross-platform testing.

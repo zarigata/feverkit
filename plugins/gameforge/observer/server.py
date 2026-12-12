@@ -18,7 +18,7 @@ import time
 HERE = Path(__file__).resolve().parent
 AUTOLOAD = 'GameForgeObserver="*res://addons/gameforge_observer/observer.gd"'
 ALLOWED = {".gd",".gdshader",".tscn",".tres",".cs",".godot",".glb",".gltf",".png",".jpg",".jpeg",".webp",".svg",".ogg",".wav",".mp3",".json",".obj",".blend",".ttf",".otf"}
-TEXT = {".gd",".gdshader",".tscn",".tres",".cs",".godot",".json"}
+TEXT = {".gd",".gdshader",".tscn",".tres",".cs",".godot"}
 SKIP = {".git",".godot",".gameforge",".venv","node_modules","bin","obj"}
 MAX_REPLY = 16 * 1024 * 1024
 
@@ -238,7 +238,7 @@ def validate_args(name,args):
         if not valid or ("enum" in p and val not in p["enum"]) or ("minimum" in p and not p["minimum"]<=val<=p["maximum"]): raise ValueError("invalid argument: "+key)
 
 def dispatch(server,msg):
-    if not isinstance(msg,dict): return {"jsonrpc":"2.0","id":None,"error":{"code":-32600,"message":"Invalid Request"}}
+    if not isinstance(msg,dict) or msg.get("jsonrpc")!="2.0": return {"jsonrpc":"2.0","id":None,"error":{"code":-32600,"message":"Invalid Request"}}
     if "id" not in msg: return None
     ident=msg["id"]; method=msg.get("method"); params=msg.get("params",{})
     def result(value): return {"jsonrpc":"2.0","id":ident,"result":value}
