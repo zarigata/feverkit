@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "gameforge-observer": {
+      "command": "python3",
+      "args": [
+        "/absolute/feverkit/plugins/gameforge/observer/server.py",
+        "--project",
+        "/absolute/game"
+      ]
+    }
+  }
+}
