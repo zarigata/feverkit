@@ -124,7 +124,12 @@ def block_for(project: Path, profiles: dict, filename: str) -> str:
     return (f'{START}\n'
             '## FeverKit project workflow (managed block)\n'
             'Before major changes: inspect the repository, explain a plan, and choose a relevant specialist.\n'
-            'Use tests and security checks; do not claim checks passed without running them.\n'
+            'State assumptions and measurable acceptance criteria; ask only about consequential ambiguity.\n'
+            'Prefer the simplest maintainable solution; reuse existing code and avoid speculative features or abstractions.\n'
+            'Make surgical changes: preserve unrelated code, user edits, and established conventions.\n'
+            'Reproduce bugs with a failing check before fixing when feasible; verify the final diff against the criteria.\n'
+            'For major work/release, read the project-contract skill and relevant PRD, design, architecture and agent docs; reuse existing docs.\n'
+            'Use tests and the security-gate skill; do not claim checks passed without running them.\n'
             f'Available project skills: `{where}`.\n'
             f'Active profiles: {", ".join(profiles)}.\n'
             'External tools in `.feverkit/selected-tools.md` are **recommendations**, not installed dependencies.\n'
@@ -296,6 +301,9 @@ def main(argv=None):
     a.add_argument('--plan', default='.feverkit-plan.json')
     a.add_argument('--yes', action='store_true', help='Execute project-local file writes')
     a.add_argument('--force', action='store_true', help='Back up and replace pre-existing unmanaged FeverKit files')
+    d = sub.add_parser('docs', help='Preview or create missing project document drafts without overwriting')
+    d.add_argument('--project', default='.')
+    d.add_argument('--yes', action='store_true', help='Create missing local drafts')
     v = sub.add_parser('vendor', help='Optionally clone approved catalog GitHub repos only')
     v.add_argument('--project', default='.')
     v.add_argument('--tool', action='append', required=True, help='Catalog ID; can be repeated')
@@ -339,6 +347,12 @@ def main(argv=None):
                 f = project / f
             plan = read_json(f)
             install_plan(project, plan, args.yes, args.force)
+        elif args.command == 'docs':
+            from project_docs import scaffold_docs
+            project = Path(args.project).resolve()
+            if not project.is_dir():
+                raise ValueError('Project directory does not exist')
+            scaffold_docs(project, args.yes)
         elif args.command == 'vendor':
             project = Path(args.project).resolve()
             if not project.is_dir():
