@@ -66,6 +66,10 @@ class FeverKitTest(unittest.TestCase):
         self.assertTrue(contents.startswith('# User rules'))
         self.assertIn('Keep my style.', contents)
         self.assertIn('feverkit:start', contents)
+        for filename in ('CLAUDE.md', 'AGENTS.md'):
+            rules = (self.project / filename).read_text()
+            for phrase in ('measurable acceptance criteria', 'simplest maintainable solution', 'surgical changes', 'failing check before fixing'):
+                self.assertIn(phrase, rules)
         self.assertIn('Do not erase.', (self.project / 'AGENTS.md').read_text())
         self.assertIn('FeverKit recommended external tools', (self.project / '.feverkit/selected-tools.md').read_text())
         # Same plan should be idempotent and keep exactly one managed instruction block.
