@@ -4,7 +4,7 @@
 
 > **From one repository URL to a tailored AI coding environment.** FeverKit helps Claude Code, Codex, OpenCode, and other coding agents *plan* what a project needs and install a small set of portable, local Markdown skills. Heavy third-party tools remain opt-in and independently reviewed.
 
-**105 reviewed GitHub repository destinations · 9 profiles · 18 original skills · 13 original Claude subagents · Python standard library only.**
+**105 reviewed GitHub repository destinations · 9 profiles · 19 original skills · 13 original Claude subagents · Python standard library only.**
 
 Created by the FeverDream ecosystem · [feverdream.dev](https://feverdream.dev/)  
 Research inspiration: [Daily Dev Drops](https://devdailydrops.pages.dev/) by [@hayderdotdev](https://www.instagram.com/hayderdotdev/). This is an **independent** project, not endorsed by those upstream maintainers.
@@ -51,6 +51,17 @@ python3 tools/feverkit.py apply --project /path/to/my-app --plan .feverkit-plan.
 ```
 
 `apply` **only copies FeverKit's own Markdown skills and agent definitions** and adds a clearly marked, replaceable block to existing `CLAUDE.md` and `AGENTS.md` files. It never automatically installs external software or executes third-party setup commands. Existing unowned agent files are preserved unless you explicitly request `--force` (which makes backups).
+
+## Project contract and security release gate
+
+For a new application or missing project docs, preview the four drafts, then opt in:
+
+```bash
+python3 tools/feverkit.py docs --project /path/to/my-app
+python3 tools/feverkit.py docs --project /path/to/my-app --yes
+```
+
+This creates missing `PRD.md`, `DESIGN-SYSTEM.md`, `ARCHITECTURE.md` and `AGENTS.md` drafts only. Existing documents (including recognized aliases under `docs/`) are preserved; the command does not infer your product, install tools, or certify release readiness. Complete the drafts with verified project facts and acceptance checks. Non-UI projects can mark design N/A. Core includes `feverkit-project-contract` and the expanded `feverkit-security-gate` (20 stack-aware checks plus OWASP ASVS guidance). These install with normal apply and the native OpenCode engine; select them for significant work and release review, not every trivial edit.
 
 ## Pick a profile
 
