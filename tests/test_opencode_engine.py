@@ -49,6 +49,9 @@ class OpenCodeEngineTest(unittest.TestCase):
         path = self.project / '.opencode/agents/feverkit-architect.md'
         self.assertIn('mode: subagent', path.read_text())
         self.assertTrue((self.project / '.opencode/skills/feverkit-plan-first/SKILL.md').exists())
+        self.assertTrue((self.project / '.opencode/skills/feverkit-project-contract/SKILL.md').exists())
+        security = (self.project / '.opencode/skills/feverkit-security-gate/SKILL.md').read_text()
+        self.assertIn('| S20 |', security)
         self.assertEqual(self.execute('--yes','--download','none','--no-rentless'), 0)
         path.write_text('my customized agent')
         self.assertEqual(self.execute('--yes','--download','none','--no-rentless'), 2)
