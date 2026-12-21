@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import feverkit
+from project_docs import scaffold_docs
 
 
 class FeverKitTest(unittest.TestCase):
@@ -111,6 +112,51 @@ class FeverKitTest(unittest.TestCase):
             plan = feverkit.make_plan(self.project, 'core')
             with self.assertRaises(ValueError):
                 feverkit.install_plan(self.project, plan, execute=True, force=False)
+
+    def test_project_docs_preview_and_non_overwriting_scaffold(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(feverkit.main(['docs', '--project', str(self.project)]), 0)
+        self.assertEqual(list(self.project.iterdir()), [])
+        (self.project / 'AGENTS.md').write_text('CUSTOM RULES')
+        (self.project / 'docs').mkdir()
+        (self.project / 'docs' / 'design_system.md').write_text('CUSTOM DESIGN')
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(feverkit.main(['docs', '--project', str(self.project), '--yes']), 0)
+            scaffold_docs(self.project, True)
+        self.assertEqual((self.project / 'AGENTS.md').read_text(), 'CUSTOM RULES')
+        self.assertEqual((self.project / 'docs' / 'design_system.md').read_text(), 'CUSTOM DESIGN')
+        self.assertFalse((self.project / 'DESIGN-SYSTEM.md').exists())
+        for name in ('PRD.md', 'ARCHITECTURE.md'):
+            self.assertIn('DRAFT', (self.project / name).read_text())
+
+    def test_project_docs_create_all_four_and_never_follow_file_symlink(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            scaffold_docs(self.project, True)
+        self.assertEqual({p.name for p in self.project.iterdir()},
+                         {'PRD.md', 'DESIGN-SYSTEM.md', 'ARCHITECTURE.md', 'AGENTS.md'})
+        with tempfile.TemporaryDirectory() as outside:
+            target = Path(outside) / 'outside.md'
+            target.write_text('KEEP')
+            (self.project / 'PRD.md').unlink()
+            (self.project / 'PRD.md').symlink_to(target)
+            with contextlib.redirect_stdout(io.StringIO()):
+                scaffold_docs(self.project, True)
+            self.assertEqual(target.read_text(), 'KEEP')
+            self.assertTrue((self.project / 'PRD.md').is_symlink())
+
+    def test_contract_and_security_skills_are_core(self):
+        plan = feverkit.make_plan(self.project, 'core')
+        self.assertIn('project-contract', plan['skills'])
+        with contextlib.redirect_stdout(io.StringIO()):
+            feverkit.install_plan(self.project, plan, execute=True, force=False)
+        for folder in ('.claude/skills', '.agents/skills'):
+            contract = (self.project / folder / 'feverkit-project-contract/SKILL.md').read_text()
+            security = (self.project / folder / 'feverkit-security-gate/SKILL.md').read_text()
+            for name in ('PRD.md', 'DESIGN-SYSTEM.md', 'ARCHITECTURE.md', 'AGENTS.md'):
+                self.assertIn(name, contract)
+            for n in range(1, 21):
+                self.assertIn(f'| S{n:02d} |', security)
+            self.assertIn('UNVERIFIED', security)
 
     def test_vendor_preview_does_not_clone(self):
         with contextlib.redirect_stdout(io.StringIO()):
