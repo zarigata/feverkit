@@ -7,9 +7,9 @@ description: Design a bounded plan before making broad changes.
 
 Use this skill when the task matches its purpose. Adapt to the project; it is guidance, not executable code.
 
-1. Define goal, known constraints, non-goals, success criteria and rollback.
-2. Inventory existing architecture; **do not rebuild working features**.
-3. Choose the minimum dependencies and agents; document why each is necessary.
+1. Define the goal, constraints, non-goals, measurable success criteria and rollback. Separate facts from assumptions; clarify only ambiguity that materially changes the outcome. State reversible assumptions and proceed.
+2. Inventory existing architecture and reuse viable components; **do not rebuild working features**.
+3. Prefer the simplest maintainable approach. Compare alternatives only when the decision matters; avoid speculative abstractions, features, dependencies and agents.
 4. For changes touching public APIs, storage or credentials, propose migration and backwards-compatibility checks.
 5. Break implementation into small auditable phases with tests and checkpoints.
 6. Obtain approval before installing third-party code, changing infrastructure or deploying.
