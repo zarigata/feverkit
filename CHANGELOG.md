@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Native project-scoped OpenCode agents, commands and skills.
+- Profile-aware catalog downloads with commit receipts and private Rentless integration.
+- Safe managed file upgrades and offline installer coverage.
+
 - Introduce first-party GameForge Observer MCP and debug runtime bridge, non-visual X-ray, input, screenshots, metrics, file and asset tools; explicit install only.
 
 - Add ten Godot/3D development repositories (105 total), a portable GameForge skill and a native Cursor plugin with intent, art and verification workflows plus an offline procedural GLB generator.

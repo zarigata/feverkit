@@ -35,8 +35,8 @@ def detect(project: Path):
     """Non-invasive local heuristics; never reads credential files."""
     results = {'core': 'Default development workflow'}
     if any((project / name).exists() for name in
-           ('package.json', 'pyproject.toml', 'requirements.txt', 'manage.py')):
-        results['fullstack'] = 'Detected a Node.js or Python application'
+           ('package.json', 'pyproject.toml', 'requirements.txt', 'manage.py', 'pubspec.yaml', 'go.mod', 'pom.xml', 'build.gradle', 'build.gradle.kts')):
+        results['fullstack'] = 'Detected application manifest (Node, Python, Flutter, Go or JVM)'
     if (project / 'project.godot').exists() or (project / 'ProjectSettings/ProjectVersion.txt').exists():
         results['game'] = 'Detected Godot or Unity project metadata'
     cargo = project / 'Cargo.toml'
@@ -56,7 +56,7 @@ def detect(project: Path):
            ('mcp.json', '.mcp.json', 'ollama', 'agents', 'langgraph.json')):
         results['ai-agents'] = 'Found agent/MCP configuration'
     if any((project / name).exists() for name in
-           ('platformio.ini', 'arduino', 'firmware', 'idf_component.yml')):
+           ('platformio.ini', 'arduino', 'firmware', 'idf_component.yml', 'ros2', 'package.xml')):
         results['robotics'] = 'Found embedded/firmware project files'
     return results
 
@@ -276,8 +276,13 @@ def command_vendor(project: Path, tool_ids: list[str], execute: bool):
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == 'opencode':
+        import opencode_engine
+        return opencode_engine.main(argv[1:])
     parser = argparse.ArgumentParser(description='FeverKit selective AI dev setup; safe by default')
     sub = parser.add_subparsers(dest='command', required=True)
+    sub.add_parser('opencode', help='Project-scoped OpenCode engine (use opencode --help)')
     sub.add_parser('validate', help='Validate catalog and all profile templates')
     sub.add_parser('doctor', help='Check local prerequisites')
     c = sub.add_parser('catalog', help='List curated external projects')

@@ -29,3 +29,7 @@ Use the [external security references](catalog.md#external-security-references) 
 ### Data protection
 
 Keep credentials in platform secret stores / server-side environment variables, not repository files. Apply least-privilege access to agents. Review stored logs and persistent memory for personal or proprietary data. Don't use test user data in production. Always validate your own production security rather than claiming that installing scans makes the product secure.
+
+### OpenCode engine
+
+The separate opt-in `tools/opencode_engine.py --yes` installs hashing/ownership-tracked first-party native OpenCode files, downloads allowlisted catalog repos, and invokes the official private Rentless installer. Existing source checkouts must be clean and have expected origins; first-party updates are fast-forward only. External vendor sources are never auto-activated. Do not expose .feverkit or .rentless run data in source control; review downloaded versions and permissions before using them.

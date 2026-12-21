@@ -19,6 +19,20 @@ When this repository has been published, give Claude Code its GitHub URL and thi
 
 If Claude Code can read your local repository directly, the prompts in `START_HERE.md` work without network access.
 
+## OpenCode: auto-prepare the current project + Rentless
+
+The new project-aware engine installs FeverKit's **native OpenCode skills and agents**, the authenticated private Rentless primary agent, and its persistent loop supervisor. It also downloads a small, relevant set of catalog tool repositories into the project, records their revisions, and never auto-runs third-party installers.
+
+From your target project:
+
+```sh
+git clone https://github.com/zarigata/feverkit.git .feverkit/sources/feverkit
+python3 .feverkit/sources/feverkit/tools/opencode_engine.py --project . --profile auto --download recommended --yes
+python3 .rentless/bin/rentless.py run --task "Implement and verify the requested work" --rounds 10
+```
+
+Give OpenCode the [engine instructions](docs/opencode-engine.md) or select the installed `feverkit-setup` agent / `/feverkit` command. Rentless refreshes the first-party repos and prepares relevant tools before each supervisor invocation. `--unlimited` removes the round cap; `--minutes N` limits the execution window. Rentless access requires a configured GitHub credential helper. The native engine is separate from the existing safe-by-default `apply` command below.
+
 ## Quick start
 
 ```bash
