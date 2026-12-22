@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add FeverFilm, first-party local explainer and documentary skills, an opt-in FFmpeg renderer, original storyboard example and an independently verified Explainer Video catalog link (106 total). Proxima is a credited external reference only.
+
 - Native project-scoped OpenCode agents, commands and skills.
 - Profile-aware catalog downloads with commit receipts and private Rentless integration.
 - Safe managed file upgrades and offline installer coverage.

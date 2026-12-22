@@ -33,3 +33,5 @@ A low-resource controller can generate briefs, queue work on an authorized rende
 ## Acceptance
 
 A reviewable 1080x1920 H.264/AAC MP4, normally 30 fps, with synced captions and audio, no clipped text or unlicensed assets. Check ffprobe metadata, representative frames, full playback when possible, rights and factual claims. Report missing runtime tests rather than claiming successful rendering.
+
+For documentary storytelling and deterministic code-rendered explainers, use the two original FeverFilm skills and [local renderer recipe](feverfilm.md). The separately reviewed Explainer Video upstream is optional; no templates are bundled.

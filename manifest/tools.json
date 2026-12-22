@@ -1648,6 +1648,21 @@
       "priority": 1,
       "delivery": "manual",
       "verified_repo": true
+    },
+    {
+      "id": "explainer-video",
+      "name": "Explainer Video",
+      "repo": "doorlessai/explainer-video",
+      "url": "https://github.com/doorlessai/explainer-video",
+      "category": "media",
+      "profiles": [
+        "marketing"
+      ],
+      "summary": "Optional code-rendered motion graphics and explainer templates; upstream MIT, review dependencies, assets and style rights.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
     }
   ]
 }

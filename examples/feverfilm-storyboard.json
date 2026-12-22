@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "aspect": "landscape",
+  "palette": {
+    "background": "#101827",
+    "foreground": "#F8FAFC",
+    "accent": "#4ED8C4"
+  },
+  "scenes": [
+    {"kind": "title", "seconds": 3, "title": "Why use a local video pipeline?", "detail": "Create precise, editable visuals from a storyboard.", "caption": "A local pipeline makes every scene editable."},
+    {"kind": "metric", "seconds": 3, "title": "Frame-accurate timing", "value": "30 fps", "detail": "An explicit timeline fixes the duration.", "caption": "Thirty frames per second makes timing predictable."},
+    {"kind": "comparison", "seconds": 4, "title": "Example render durations", "detail": "Illustrative data only; not a benchmark.", "items": [{"label": "Draft", "value": 10}, {"label": "Final", "value": 25}], "unit": "s", "caption": "These numbers are fictional examples of comparative data."},
+    {"kind": "process", "seconds": 4, "title": "A repeatable workflow", "steps": ["Research and script", "Design original scenes", "Render and verify"], "detail": "Review the result before publishing.", "caption": "Research, design, render, and verify."}
+  ]
+}

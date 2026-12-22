@@ -1,4 +1,4 @@
-# FeverKit catalog — 105 verified GitHub repositories
+# FeverKit catalog — 106 verified GitHub repositories
 
 Source tags: `ddd-repos` = Daily Dev Drops `/repos`; `ddd-plugins` = `/plugins`; `independent` = relevant candidate *not* confirmed in Daily Dev Drops route; `curated` = independently chosen for FeverKit.
 
@@ -68,7 +68,7 @@ These are reading references, not installable tools. FeverKit does not import th
 | **devops** | release-and-ops | sre |
 | **saas** | saas-production | product-security |
 | **robotics** | robotics-safety | robotics-engineer |
-| **marketing** | launch-and-content | growth-engineer |
+| **marketing** | launch-and-content, visualizemy-motion, social-video-studio, video-explainer, documentary-director | growth-engineer |
 | **career** | application-review | career-researcher |
 
 ## Source caveat
@@ -157,3 +157,11 @@ Token savers, prompt improvers, context packers, model routers, structured-outpu
 | **Godot Voxel** | Voxel terrain and streaming for voxel games; verify matching engine builds. | game | `curated` | [GitHub](https://github.com/Zylann/godot_voxel) |
 | **Godot Demo Projects** | Official engine examples; select the branch matching the installed Godot release. | game | `curated` | [GitHub](https://github.com/godotengine/godot-demo-projects) |
 | **glTF Validator** | Validate GLB/glTF assets before importing into Godot. | game | `curated` | [GitHub](https://github.com/KhronosGroup/glTF-Validator) |
+
+## Code-rendered video addition (link and license checked 2026-12-22)
+
+| Tool | Purpose | Profiles | Provenance | Repository |
+|---|---|---|---|---|
+| **Explainer Video** | Optional deterministic code-rendered explainer templates; MIT repository license verified; audit dependencies and separate asset rights. | marketing | `curated` | [GitHub](https://github.com/doorlessai/explainer-video) |
+
+[Proxima](https://vfxproxima.com/) offers post-specific free documentary skills, but no redistribution license was confirmed. Reference only; see the original [FeverFilm workflow](recipes/feverfilm.md).

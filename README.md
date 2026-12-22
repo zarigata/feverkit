@@ -4,7 +4,7 @@
 
 > **From one repository URL to a tailored AI coding environment.** FeverKit helps Claude Code, Codex, OpenCode, and other coding agents *plan* what a project needs and install a small set of portable, local Markdown skills. Heavy third-party tools remain opt-in and independently reviewed.
 
-**105 reviewed GitHub repository destinations · 9 profiles · 19 original skills · 13 original Claude subagents · Python standard library only.**
+**106 reviewed GitHub repository destinations · 9 profiles · 21 original skills · 13 original Claude subagents · Python standard library only.**
 
 Created by the FeverDream ecosystem · [feverdream.dev](https://feverdream.dev/)  
 Research inspiration: [Daily Dev Drops](https://devdailydrops.pages.dev/) by [@hayderdotdev](https://www.instagram.com/hayderdotdev/). This is an **independent** project, not endorsed by those upstream maintainers.
@@ -119,7 +119,7 @@ manifest/
   profiles.json                  Skills and agents selected per profile
   site-routes.json               Daily Dev Drops route status with caveats
 .claude/agents/                 13 original specialist subagents
-.claude/skills/                 18 original reusable project skills
+.claude/skills/                 21 original reusable project skills
  tools/feverkit.py               Stdlib-only CLI: plan/apply/catalog/vendor
  tools/crawl_daily_dev_drops.py  Optional web-browser research crawler
  docs/
@@ -156,7 +156,11 @@ See [the full catalog](docs/catalog.md), [recipes](docs/recipes/), [trust model]
 - The CLI cannot infer your stack perfectly, safely automate every third-party installer, grant cloud credentials, or guarantee agent compliance. Review the plan.
 - **License:** MIT applies to the original FeverKit materials and CLI, **not** to linked third-party repositories.
 
-Maintained as a practical engineering starting point, not as a promise that 105 tools must all be installed.
+Maintained as a practical engineering starting point, not as a promise that 106 tools must all be installed.
+
+## FeverFilm — original video-production toolkit
+
+The marketing profile now includes `feverkit-video-explainer` and `feverkit-documentary-director`. Use the first-party [FeverFilm renderer and recipe](docs/recipes/feverfilm.md) for deterministic local title cards, metrics, comparisons and process diagrams in MP4 with SRT captions. [Explainer Video](https://github.com/doorlessai/explainer-video) is an optional, independently reviewed MIT upstream; [Proxima](https://vfxproxima.com/) is a documentary-workflow reference only. No upstream templates or downloads are redistributed.
 
 ## GameForge for Cursor
 

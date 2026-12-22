@@ -130,6 +130,9 @@ def native_files(plan, project):
         for rel in ('README.md', 'server.py', 'observer.gd'):
             files['.feverkit/gameforge/observer/' + rel] = (ROOT / 'plugins/gameforge/observer' / rel).read_bytes()
         files['.feverkit/gameforge/scripts/generate_glb.py'] = (ROOT / 'plugins/gameforge/scripts/generate_glb.py').read_bytes()
+    if 'marketing' in plan['profiles']:
+        for rel in ('tools/feverfilm.py', 'examples/feverfilm-storyboard.json', 'docs/recipes/feverfilm.md'):
+            files['.feverkit/feverfilm/' + rel] = (ROOT / rel).read_bytes()
     return files
 
 
