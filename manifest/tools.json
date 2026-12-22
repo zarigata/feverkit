@@ -1663,6 +1663,81 @@
       "priority": 2,
       "delivery": "manual",
       "verified_repo": true
+    },
+    {
+      "id": "openspec",
+      "name": "OpenSpec",
+      "repo": "Fission-AI/OpenSpec",
+      "url": "https://github.com/Fission-AI/OpenSpec",
+      "category": "planning",
+      "profiles": [
+        "core"
+      ],
+      "summary": "Reviewable change proposals and specifications; MIT; opt-in.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "gpt-researcher",
+      "name": "GPT Researcher",
+      "repo": "assafelovic/gpt-researcher",
+      "url": "https://github.com/assafelovic/gpt-researcher",
+      "category": "research",
+      "profiles": [
+        "ai-agents"
+      ],
+      "summary": "Source-backed research agent; Apache-2.0; review search/LLM provider costs and privacy.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "lighteval",
+      "name": "Hugging Face Lighteval",
+      "repo": "huggingface/lighteval",
+      "url": "https://github.com/huggingface/lighteval",
+      "category": "evaluation",
+      "profiles": [
+        "ai-agents"
+      ],
+      "summary": "Evaluate LLMs on supported local/remote backends; MIT; audit model and dataset rights.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "lm-evaluation-harness",
+      "name": "LM Evaluation Harness",
+      "repo": "EleutherAI/lm-evaluation-harness",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "category": "evaluation",
+      "profiles": [
+        "ai-agents"
+      ],
+      "summary": "Task-based language-model evaluation; MIT; compare on representative fixtures.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
+    },
+    {
+      "id": "inspect-ai",
+      "name": "Inspect AI",
+      "repo": "UKGovernmentBEIS/inspect_ai",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "category": "evaluation",
+      "profiles": [
+        "ai-agents"
+      ],
+      "summary": "Framework for agent and LLM evaluation scenarios; MIT; sandbox and audit tools.",
+      "source": "curated",
+      "priority": 2,
+      "delivery": "manual",
+      "verified_repo": true
     }
   ]
 }

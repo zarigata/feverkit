@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Example local AI assistant",
+  "brief": "Build a local-first assistant that answers questions about approved public documentation.",
+  "constraints": ["No paid calls by default", "Do not upload private data", "Measure performance on target hardware"],
+  "components": [
+    {
+      "id": "retrieval",
+      "purpose": "Find relevant passages in approved source documents.",
+      "path": "src/retrieval",
+      "acceptance": "On a held-out set of source-document questions, retrieve the supporting passage and avoid unrelated sources.",
+      "metric": {"name": "recall_at_5", "direction": "higher", "minimum_improvement": 0.02},
+      "queries": {"github": ["Python local document retrieval"], "hf-models": ["embedding"], "hf-datasets": ["retrieval"]}
+    },
+    {
+      "id": "inference",
+      "purpose": "Generate a supported answer locally within the memory budget.",
+      "path": "src/inference",
+      "acceptance": "Pass factuality and source-grounding checks without exceeding the memory cap.",
+      "metric": {"name": "tokens_per_second", "direction": "higher", "minimum_improvement": 1},
+      "queries": {"github": ["local LLM inference benchmark"], "hf-models": ["GGUF"], "hf-spaces": ["local LLM benchmark"]}
+    }
+  ]
+}

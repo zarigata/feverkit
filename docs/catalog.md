@@ -1,4 +1,4 @@
-# FeverKit catalog — 106 verified GitHub repositories
+# FeverKit catalog — 111 verified GitHub repositories
 
 Source tags: `ddd-repos` = Daily Dev Drops `/repos`; `ddd-plugins` = `/plugins`; `independent` = relevant candidate *not* confirmed in Daily Dev Drops route; `curated` = independently chosen for FeverKit.
 
@@ -165,3 +165,7 @@ Token savers, prompt improvers, context packers, model routers, structured-outpu
 | **Explainer Video** | Optional deterministic code-rendered explainer templates; MIT repository license verified; audit dependencies and separate asset rights. | marketing | `curated` | [GitHub](https://github.com/doorlessai/explainer-video) |
 
 [Proxima](https://vfxproxima.com/) offers post-specific free documentary skills, but no redistribution license was confirmed. Reference only; see the original [FeverFilm workflow](recipes/feverfilm.md).
+
+## Project intelligence additions (2026-12-22)
+
+[FeverGenesis recipe](recipes/genesis.md) lists documented research sources, provenance and verified repository licenses. OpenSpec, GPT Researcher, Lighteval, LM Evaluation Harness and Inspect AI are optional external candidates; no upstream installation or copying.

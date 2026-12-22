@@ -6,6 +6,10 @@ You may have received **only a GitHub link to FeverKit** from a user. Treat this
 
 If the user explicitly requests OpenCode setup, read [docs/opencode-engine.md](docs/opencode-engine.md). The standalone engine can install first-party native OpenCode skills and specialist agents, authenticate/clone the private Rentless project, and download selected catalog sources into the target folder after approval. Preview without `--yes`; an explicit request to install the project-scoped stack authorizes those local writes/downloads. Do not execute third-party installers or activate MCPs without review. A downloaded repository is not an installed runtime.
 
+## New project or major feature: FeverGenesis
+
+For an explicit project bootstrap or research/improvement loop, read [docs/recipes/genesis.md](docs/recipes/genesis.md). Start with the approved local component spec and bootstrap prompt; preview missing documentation and explicitly confirm public research queries before executing. During Rentless select one component, evaluate candidates against baseline, and save evidence/decision/checkpoint. Do not automatically invoke Genesis on trivial tasks.
+
 ## Phase 1: Analyze (read-only)
 
 1. Read `README.md`, `manifest/profiles.json`, `manifest/tools.json`, and `docs/security.md`.

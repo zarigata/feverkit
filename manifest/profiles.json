@@ -8,7 +8,8 @@
         "plan-first",
         "test-and-review",
         "security-gate",
-        "project-contract"
+        "project-contract",
+        "project-genesis"
       ],
       "agents": [
         "architect",

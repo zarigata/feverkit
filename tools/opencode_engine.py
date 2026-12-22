@@ -123,13 +123,16 @@ def native_files(plan, project):
             raise ValueError(f'Invalid agent frontmatter: {name}')
         # Portable Claude agent metadata plus OpenCode's explicit subagent mode.
         files[f'.opencode/agents/{name}.md'] = source.replace('---\n', '---\nmode: subagent\n', 1).encode()
-    for rel in ('agents/feverkit-setup.md', 'commands/feverkit.md'):
+    for rel in ('agents/feverkit-setup.md', 'commands/feverkit.md', 'commands/genesis.md'):
         files['.opencode/' + rel] = (ROOT / 'opencode' / rel).read_bytes()
     if 'game' in plan['profiles'] and (project / 'project.godot').is_file():
         # Bundle first-party observer sources locally; no runtime or project.godot modification.
         for rel in ('README.md', 'server.py', 'observer.gd'):
             files['.feverkit/gameforge/observer/' + rel] = (ROOT / 'plugins/gameforge/observer' / rel).read_bytes()
         files['.feverkit/gameforge/scripts/generate_glb.py'] = (ROOT / 'plugins/gameforge/scripts/generate_glb.py').read_bytes()
+    if 'core' in plan['profiles']:
+        for rel in ('tools/genesis.py', 'prompts/genesis.json', 'examples/genesis-project.json', 'docs/recipes/genesis.md'):
+            files['.feverkit/genesis/' + rel] = (ROOT / rel).read_bytes()
     if 'marketing' in plan['profiles']:
         for rel in ('tools/feverfilm.py', 'examples/feverfilm-storyboard.json', 'docs/recipes/feverfilm.md'):
             files['.feverkit/feverfilm/' + rel] = (ROOT / rel).read_bytes()

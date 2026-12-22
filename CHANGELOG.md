@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add FeverGenesis bootstrap, original modular prompts, per-component read-only public research, evidence-gated decision receipts and native OpenCode distribution; catalog now contains 111 repository destinations.
+
 - Add FeverFilm, first-party local explainer and documentary skills, an opt-in FFmpeg renderer, original storyboard example and an independently verified Explainer Video catalog link (106 total). Proxima is a credited external reference only.
 
 - Native project-scoped OpenCode agents, commands and skills.
